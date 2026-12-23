@@ -8,17 +8,25 @@ const replay = (el, cls, ms) => { el.classList.remove(cls); void el.getBoundingC
 /* ---------- Suoni: solo quando si tocca, muti mentre parla il podcast ---------- */
 const audio = $("podcast");
 let ctx;
+try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) { /* iPhone: suoni anche in modalità silenziosa */ }
+document.addEventListener("touchstart", () => {}, { passive: true });
 function tone(type, freqs, dur, vol, when = 0) {
   if (!audio.paused) return;
   try {
     ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-    if (ctx.state === "suspended") ctx.resume();
+    if (ctx.state !== "running") ctx.resume();
     const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + when;
     o.type = type; o.frequency.setValueAtTime(freqs[0], t);
     freqs.slice(1).forEach((f, i) => o.frequency.exponentialRampToValueAtTime(f, t + dur * (i + 1) / (freqs.length - 1)));
     g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + dur + 0.02);
   } catch (e) { /* senza audio si gioca lo stesso */ }
+}
+/* Terremotino: sul telefono trema solo ciò che si vede, altrimenti la pagina lampeggia */
+function quake() {
+  if (calm) return;
+  if (!matchMedia("(pointer: coarse)").matches) return replay(document.body, "quake", 400);
+  document.querySelectorAll(".story-paragraph, .chapter-kicker, .scene").forEach(e => { const r = e.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) replay(e, "quake", 400); });
 }
 const pi = (k = 1, when = 0) => tone("sine", [2100 * k, 3300 * k, 2500 * k], 0.13, 0.16, when);
 const bell = f => { tone("sine", [f, f], 0.9, 0.16); tone("sine", [f * 2.76, f * 2.76], 0.4, 0.04); };
@@ -27,7 +35,6 @@ const thud = () => tone("sine", [130, 42], 0.28, 0.5);
 
 /* ---------- Coriandoli ---------- */
 function burst(el, words, n, power = 1) {
-  if (calm) return;
   const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
   for (let i = 0; i < n; i++) {
     const s = document.createElement("span");
@@ -47,7 +54,8 @@ function burst(el, words, n, power = 1) {
 /* ---------- Neve ---------- */
 const flakes = [...document.querySelectorAll(".snow")].map(c => ({ c, g: c.getContext("2d"), on: false, w: 0, h: 0, f: [] }));
 const fit = s => {
-  s.w = s.c.width = s.c.clientWidth; s.h = s.c.height = s.c.clientHeight;
+  const d = Math.min(2, devicePixelRatio || 1);
+  s.w = s.c.clientWidth; s.h = s.c.clientHeight; s.c.width = s.w * d; s.c.height = s.h * d; s.g.setTransform(d, 0, 0, d, 0, 0);
   const n = Math.min(110, Math.round(s.w * s.h / 9000));
   s.f = Array.from({ length: n }, () => ({ x: Math.random() * s.w, y: Math.random() * s.h, r: rnd(1, 3.6), p: rnd(0, 6) }));
 };
@@ -64,7 +72,16 @@ flakes.forEach(s => see.observe(s.c));
 let lastW = 0;
 function resize() {
   if (innerWidth === lastW) return; lastW = innerWidth;
-  flakes.forEach(s => { fit(s); paint(s, 0); }); garland();
+  flakes.forEach(s => { fit(s); paint(s, 0); }); garland(); scenes();
+}
+
+/* Sul telefono le scenette sono inquadrate più da vicino */
+let pigMin = 20, pigMax = 500;
+function scenes() {
+  const m = innerWidth <= 800, box = (id, a, b) => document.querySelector("#" + id + " svg").setAttribute("viewBox", m ? a : b);
+  box("sPiedi", "118 -20 410 360", "0 0 640 340"); box("sJacuzzi", "32 -110 588 490", "0 0 640 380");
+  box("sPiccioni", "66 -80 508 520", "0 0 640 440"); box("sCasa", "24 -50 612 470", "0 0 640 420");
+  pigMin = m ? 80 : 20; pigMax = m ? 430 : 500;
 }
 
 /* ---------- Palla di neve ---------- */
@@ -124,7 +141,7 @@ piedi.querySelector("button").addEventListener("click", () => {
   replay(piedi.querySelector(".body"), "bob", 430);
   setTimeout(() => {
     thud(); if (navigator.vibrate) navigator.vibrate(60);
-    if (!calm) replay(document.body, "quake", 400);
+    quake();
     piedi.querySelectorAll(".hop").forEach(h => replay(h, "jump", 750));
     replay(piedi.querySelector(".stink"), "on", 1650);
   }, 300);
@@ -139,18 +156,18 @@ function bubble() {
   b.addEventListener("pointerdown", () => { pop(); if (Math.random() < .3) { pi(1.2, .06); burst(b, ["pi"], 1, .4); } b.classList.add("pop"); setTimeout(() => b.remove(), 200); });
   b.addEventListener("animationend", () => b.remove()); bubs.append(b);
 }
-setInterval(() => { if (jacOn && !calm && !document.hidden && bubs.childElementCount < 16) bubble(); }, 380);
+setInterval(() => { if (jacOn && !document.hidden && bubs.childElementCount < 16) bubble(); }, 380);
 $("tub").addEventListener("click", () => {
   replay(jac, "squirt", 2100);
   tone("sawtooth", [300, 900, 200], .4, .04); setTimeout(() => pi(.8), 420);
-  if (!calm) for (let i = 0; i < 5; i++) setTimeout(bubble, i * 60);
+  for (let i = 0; i < 5; i++) setTimeout(bubble, i * 60);
 });
 
 /* ---------- Piccioni Trasportatori ---------- */
 const NS = "http://www.w3.org/2000/svg", pig = $("pigeon"), pile = $("pile"), cargo = $("cargo"), pigHint = $("pigHint");
 let px = 420, py = 60, dir = -1, dropping = false, count = 0; const ROWS = [6, 7, 6, 5], FULL = 24;
 const movePig = () => pig.setAttribute("transform", dir < 0 ? `translate(${px} ${py})` : `translate(${px + 120} ${py}) scale(-1 1)`);
-function pigStep(t) { px += dir * 2.1; py = 56 + Math.sin(t / 500) * 14; if (px < 20) dir = 1; if (px > 500) dir = -1; movePig(); }
+function pigStep(t) { px += dir * 2.1; py = 56 + Math.sin(t / 500) * 14; if (px < pigMin) dir = 1; if (px > pigMax) dir = -1; movePig(); }
 movePig();
 const slot = i => { let r = 0; while (i >= ROWS[r]) i -= ROWS[r++]; const w = 62; return [320 - ROWS[r] * w / 2 + i * w, 338 - r * 48]; };
 function place() {
@@ -163,14 +180,14 @@ function place() {
 $("sPiccioni").querySelector("button").addEventListener("click", () => {
   if (dropping) return;
   if (count >= FULL) {
-    dropping = true; thud(); if (!calm) replay(document.body, "quake", 400);
+    dropping = true; thud(); quake();
     pile.querySelectorAll(".item").forEach(i => { i.style.opacity = 0; });
     setTimeout(() => { pile.replaceChildren(); count = 0; dropping = false; pigHint.textContent = "Tocca il piccione"; }, 520); return;
   }
   dropping = true; pi(.75);
   const [tx, ty] = slot(count), sx = px + 32, sy = py + 82, box = document.createElementNS(NS, "g");
   box.innerHTML = cargo.innerHTML.replace(/<path d="M60 66V84"[^>]*>(<\/path>)?/, ""); cargo.style.opacity = 0; pig.parentNode.append(box);
-  const t0 = performance.now(), dur = calm ? 1 : 420;
+  const t0 = performance.now(), dur = 420;
   (function fall(t) {
     const u = Math.min(1, Math.max(0, (t - t0) / dur));
     box.setAttribute("transform", `translate(${sx + (tx - sx) * u - 32} ${sy + (ty - sy) * u * u - 82}) rotate(${u * 200} 60 99)`);
@@ -217,9 +234,9 @@ let prev = 0;
 function loop(t) {
   requestAnimationFrame(loop);
   if (t - prev < 15) return; prev = t;
-  flakes.forEach(s => s.on && paint(s, t));
+  if (!calm) flakes.forEach(s => s.on && paint(s, t));
   if (vis.globe) globeStep();
   if (vis.pig) pigStep(t);
 }
-if (calm) globeStep(); else requestAnimationFrame(loop);
+requestAnimationFrame(loop);
 }

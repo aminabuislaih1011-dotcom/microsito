@@ -6,7 +6,7 @@
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; }
 body { margin:0; background:var(--teal); color:var(--ink); font-family:"DM Sans",Arial,sans-serif; overflow-x:clip; }
-body.quake { animation:quake .38s; }
+body.quake,.quake { animation:quake .38s; }
 @keyframes quake { 15%{transform:translate(-5px,5px)} 35%{transform:translate(6px,-4px)} 55%{transform:translate(-4px,3px)} 75%{transform:translate(3px,-2px)} }
 button { font:inherit; color:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
 :focus-visible { outline:3px solid var(--yellow); outline-offset:3px; }
@@ -108,7 +108,7 @@ audio { width:100%; accent-color:var(--pink); }
 .story-heading h2 { font-size:clamp(44px,6vw,80px); line-height:1.02; margin:22px 0 18px; }
 .story-heading h2 em { color:var(--yellow); }
 .story-heading p { font-size:13px; font-weight:800; letter-spacing:.1em; line-height:1.7; margin:0; }
-.story-text { position:relative; max-width:860px; margin:0 auto; background:var(--milk); padding:34px clamp(20px,8vw,84px) 54px; border:14px solid transparent; border-image:repeating-linear-gradient(-45deg,var(--pink) 0 14px,#fff 14px 28px,var(--teal) 28px 42px,#fff 42px 56px) 14; box-shadow:0 24px 60px rgba(0,0,0,.28); }
+.story-text { position:relative; max-width:860px; margin:0 auto; padding:34px clamp(20px,8vw,84px) 54px; border:14px solid transparent; background:linear-gradient(var(--milk),var(--milk)) padding-box,repeating-linear-gradient(-45deg,var(--pink) 0 14px,#fff 14px 28px,var(--teal) 28px 42px,#fff 42px 56px) 0 0/79.196px 79.196px border-box; box-shadow:0 24px 60px rgba(0,0,0,.28); }
 .chapter-kicker { display:flex; align-items:center; gap:16px; margin:58px 0 20px; color:var(--teal); font-size:15px; letter-spacing:.05em; text-transform:uppercase; }
 .chapter-kicker:first-child { margin-top:26px; }
 .chapter-kicker span { position:relative; flex:none; display:grid; place-items:center; width:46px; height:46px; border-radius:50%; background:radial-gradient(circle at 32% 28%,#ffe08a 0 12%,var(--yellow) 34%); color:var(--ink); font-size:14px; font-weight:800; }
@@ -181,15 +181,20 @@ footer a { color:var(--teal); }
 @media(max-width:800px) {
   .nav { height:54px; padding:0 5vw; } .brand,.nav-link { font-size:11px; letter-spacing:.04em; }
   .hero { display:flex; flex-direction:column; align-items:stretch; padding:112px 6vw 24px; }
-  .hero-copy { padding-bottom:46px; } h1 { font-size:clamp(44px,13.4vw,84px); }
-  .globe { width:min(86%,420px); } .floating-stamp { width:78px; height:78px; font-size:28px; }
+  .hero-copy { display:contents; } .hero-copy>* { position:relative; z-index:2; } .hero-copy>:nth-child(n+3) { order:2; } .hero-bottom { order:3; }
+  .eyebrow { margin-bottom:14px; } h1 { font-size:clamp(36px,12.4vw,92px); margin-bottom:20px; }
+  .hero-art { padding-bottom:30px; } .hero-deck { max-width:none; margin-bottom:24px; } .pill-link { align-self:stretch; justify-content:center; min-height:60px; font-size:15px; }
+  .hero-meta { margin:26px 0 74px; } .hero-bottom { margin-top:30px; }
+  .globe { width:min(84%,440px); } .globe-base { width:80%; } .floating-stamp { width:78px; height:78px; font-size:28px; }
   .hills { height:150px; }
   .listen-section { padding:60px 6vw 100px; } .listen-grid { grid-template-columns:minmax(0,1fr); gap:100px; margin-top:32px; }
   .audio-card { padding:58px 20px 24px; margin-right:10px; }
   .story-section { padding:120px 3vw 100px; }
   .story-text { border-width:9px; padding-top:20px; }
   .story-paragraph:first-of-type { font-size:22px; } .final-line { font-size:24px; }
-  .scene { margin-inline:-14px; }
+  .scene { margin-inline:-14px; } .hint { font-size:16px; } .stage { border-width:4px; }
+  .pi-button { min-height:92px; font-size:21px; padding:0 36px; }
   footer { flex-direction:column; align-items:center; text-align:center; }
 }
-@media(prefers-reduced-motion:reduce) { html{scroll-behavior:auto} *,*::before,*::after { animation:none!important; transition:none!important; } }
+/* Con «Riduci movimento» si fermano le animazioni di sfondo, ma i giochi rispondono al tocco */
+@media(prefers-reduced-motion:reduce) { html{scroll-behavior:auto} .bulb::after,.floating-stamp,#bather,.wing,.pi-button,.full #bulbs circle,.done .lit,.done .heart,.full #star,.hat-in { animation:none!important; } .quake { animation:none!important; } }
