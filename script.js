@@ -225,6 +225,25 @@ piButton.addEventListener("click", () => {
   clearTimeout(piT); piT = setTimeout(() => { piBurst.textContent = ""; }, 1800);
 });
 
+/* ---------- L’ultimo pacchetto: tre tocchi e si apre ---------- */
+const box = $("giftBox"), voucher = $("voucher"), vImg = $("voucherImg"); let taps = 0, lesson = "modellato";
+box.addEventListener("click", () => {
+  if (taps > 2) return;
+  taps++; replay(box, "wob", 520); pi(1 + taps * .15);
+  if (taps < 3) { box.classList.add("t" + taps); $("giftHint").textContent = ["Ancora!", "Un altro ancora!"][taps - 1]; return; }
+  new Image().src = "assets/buono-tornio.png";
+  box.classList.add("go"); burst(box, ["♥", "PI!", "✳", "pi"], 34, 1.5);
+  [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => bell(f), i * 120));
+  setTimeout(() => { $("giftClosed").hidden = true; $("giftOpen").hidden = false; $("giftTitle").focus({ preventScroll: true }); $("regalo").scrollIntoView({ block: "start" }); }, 950);
+});
+function choose(k) {
+  if (k === lesson) return; lesson = k; pi(1.1); voucher.classList.add("turn");
+  document.querySelectorAll(".choice button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k));
+  setTimeout(() => { vImg.src = `assets/buono-${k}.png`; vImg.alt = `Buono regalo per Alice: una lezione privata di ${k} presso Kanso Ceramica, da Amin`; voucher.classList.remove("turn"); }, 230);
+}
+document.querySelectorAll(".choice button").forEach(b => b.addEventListener("click", () => choose(b.dataset.k)));
+voucher.addEventListener("click", () => choose(lesson === "tornio" ? "modellato" : "tornio"));
+
 /* ---------- Un solo motore per tutto ---------- */
 addEventListener("resize", resize); resize();
 const vis = { globe: true, pig: false };

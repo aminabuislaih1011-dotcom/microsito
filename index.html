@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -196,12 +196,31 @@
       </svg><svg class="tree-chick" viewBox="0 0 120 130" aria-hidden="true"><use href="#pulcino" style="--hat:#156F74"/></svg></div>
       <div class="finale-sign">CON TANTO AMORE <span>♥</span></div>
     </section>
+    <section class="gift" id="regalo">
+      <svg class="drip" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V40C1400 90 1350 90 1310 50 1270 20 1240 60 1200 85 1150 110 1110 60 1060 45 1000 30 980 95 920 95 860 95 850 40 790 40 720 40 720 105 650 100 590 95 590 40 520 45 460 50 450 90 390 88 330 86 320 35 260 40 200 45 190 100 120 95 60 90 40 60 0 45Z" fill="#F7F2E9"/></svg>
+      <div id="giftClosed">
+        <h2>C’è ancora<br><em>un pacchetto.</em></h2>
+        <button id="giftBox" class="gift-box" type="button" aria-label="Scarta il pacchetto"><svg viewBox="0 0 400 400" aria-hidden="true">
+          <ellipse cx="200" cy="376" rx="160" ry="16" fill="#b98508"/>
+          <path d="M60 180H340V372H60Z" fill="#F2186F"/><path d="M60 180H340V204H60Z" fill="#b80f52"/><path d="M172 180H228V372H172Z" fill="#F7F2E9"/>
+          <g id="lid"><path d="M42 124H358V186H42Z" fill="#F2186F"/><path d="M172 124H228V186H172Z" fill="#F7F2E9"/>
+            <path d="M200 122C160 40 60 34 58 84 56 128 140 134 200 122ZM200 122C240 40 340 34 342 84 344 128 260 134 200 122Z" fill="#156F74"/><path d="M200 122C172 82 104 66 98 88 96 108 156 122 200 122ZM200 122C228 82 296 66 302 88 304 108 244 122 200 122Z" fill="#0f5458"/><rect x="178" y="96" width="44" height="38" rx="14" fill="#156F74"/></g>
+        </svg></button>
+        <p class="hint" id="giftHint">Tocca per scartarlo</p>
+      </div>
+      <div id="giftOpen" hidden>
+        <h2 tabindex="-1" id="giftTitle">Mani in pasta,<br><em>pulcino.</em></h2>
+        <p class="gift-copy">Una lezione privata da Kanso Ceramica. Modellato o tornio, scegli tu.</p>
+        <div class="choice" role="group" aria-label="Scegli la lezione"><button type="button" data-k="modellato" aria-pressed="true">Modellato</button><button type="button" data-k="tornio" aria-pressed="false">Tornio</button></div>
+        <button class="voucher" id="voucher" type="button" aria-label="Gira il buono e cambia lezione"><img id="voucherImg" src="assets/buono-modellato.png" width="1800" height="1125" alt="Buono regalo per Alice: una lezione privata di modellato presso Kanso Ceramica, da Amin"></button>
+      </div>
+    </section>
   </main>
 
   <footer>
     <span>UNA STORIA SPECIALE, FATTA CON AMORE.</span>
     <a href="assets/racconto.pdf" target="_blank" rel="noopener">SCARICA ANCHE IL PDF ↗</a>
   </footer>
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
