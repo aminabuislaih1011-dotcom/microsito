@@ -3,15 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f2e9">
+  <meta name="theme-color" content="#156F74">
   <meta name="description" content="Una storia di gigapiedi, jacuzzi, Piccioni Trasportatori e di un minuscolo PI capace di rimettere a posto il mondo.">
   <title>Questa non è la classica storia di Natale</title>
+  <meta property="og:title" content="Questa non è la classica storia di Natale">
+  <meta property="og:image" content="https://aminabuislaih1011-dotcom.github.io/microsito/assets/globo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <linearGradient id="gHat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4a90"/><stop offset=".5" stop-color="#F2186F"/><stop offset="1" stop-color="#b80f52"/></linearGradient>
+    <radialGradient id="gFur" cx=".4" cy=".25" r=".9"><stop offset="0" stop-color="#fffdf8"/><stop offset=".6" stop-color="#F7F2E9"/><stop offset="1" stop-color="#d9c7ab"/></radialGradient>
+    <symbol id="pulcino" viewBox="0 0 120 130" overflow="visible">
+      <ellipse cx="60" cy="96" rx="36" ry="31" fill="#F5B518"/><path d="M28 92c-12 2-15 14-9 20 8 0 14-6 16-14zM92 92c12 2 15 14 9 20-8 0-14-6-16-14z" fill="#dd9c08"/>
+      <circle cx="96" cy="50" r="12" fill="#252522"/><path d="M25 62C18 20 44 12 60 12 80 12 104 22 95 64 92 74 84 78 78 78L40 76C32 76 27 70 25 62Z" fill="#252522"/>
+      <path d="M29 58c0-16 12-24 24-28 18 2 36 10 36 29 0 17-13 27-30 27S29 75 29 58z" fill="#fbdcb0"/>
+      <circle cx="48" cy="56" r="6" fill="#252522"/><circle cx="73" cy="56" r="6" fill="#252522"/><circle cx="50" cy="54" r="2" fill="#fff"/><circle cx="75" cy="54" r="2" fill="#fff"/>
+      <circle cx="40" cy="67" r="5" fill="#F2186F" opacity=".35"/><circle cx="81" cy="67" r="5" fill="#F2186F" opacity=".35"/><path d="M55 63h11l-5.500 8z" fill="#F5B518"/>
+      <path d="M30 30C34 6 56-6 74 0c14 5 22 18 24 32-6-8-10-10-14-9l5 9z" fill="var(--hat,#F2186F)"/><circle cx="99" cy="33" r="7" fill="#F7F2E9"/><rect x="25" y="24" width="68" height="13" rx="6.500" fill="#F7F2E9"/>
+    </symbol>
+    <symbol id="abete" viewBox="0 0 80 120"><rect x="35" y="98" width="10" height="20" fill="#252522"/><path d="M40 0 62 38H52L70 70H58L78 102H2L22 70H10L28 38H18Z" fill="#0f5458"/><path d="M40 0 51 19 44 16 40 22 35 16 29 19Z" fill="#F7F2E9"/></symbol>
+    <symbol id="it0" viewBox="0 0 60 60" overflow="visible"><path d="M18 26C18 6 42 6 42 26" fill="none" stroke="#252522" stroke-width="4"/><path d="M8 24H52L56 54H4Z" fill="#F2186F"/><rect x="25" y="31" width="10" height="9" rx="2" fill="#F5B518"/></symbol>
+    <symbol id="it1" viewBox="0 0 60 60" overflow="visible"><path d="M20 6H40L54 18 48 34 43 29V56H17V29L12 34 6 18Z" fill="#156F74"/><path d="M30 12V56" stroke="#F7F2E9" stroke-width="2"/><path d="M20 6 30 18 40 6Z" fill="#F7F2E9"/><circle cx="35" cy="30" r="2.500" fill="#F7F2E9"/><circle cx="35" cy="41" r="2.500" fill="#F7F2E9"/></symbol>
+    <symbol id="it2" viewBox="0 0 60 60" overflow="visible"><path d="M6 14C20 4 40 4 54 14L50 27C38 20 22 20 10 27Z" fill="#F7F2E9"/><path d="M34 16 50 20 46 56H32Z" fill="#F7F2E9"/><path d="M33.500 28 49 30 48 38 33 36ZM18 8 26 6 25 21 17 22Z" fill="#F2186F"/></symbol>
+    <symbol id="it3" viewBox="0 0 60 60" overflow="visible"><path d="M6 20C14 34 26 40 54 46 58 50 56 54 50 54H34C24 52 18 44 14 38L12 56H7Z" fill="#252522"/><path d="M34 40 54 46C58 50 56 54 50 54H36Z" fill="#F2186F"/></symbol>
+  </defs></svg>
+
   <div class="top-rule"></div>
   <nav class="nav">
     <a class="brand" href="#top"><span class="brand-dot"></span> EDIZIONE SPECIALE · NATALE</a>
@@ -20,6 +40,8 @@
 
   <main id="top">
     <section class="hero">
+      <canvas class="snow" aria-hidden="true"></canvas>
+      <div class="garland" id="garland"></div>
       <div class="hero-copy">
         <p class="eyebrow">UN RACCONTO NATALIZIO FUORI DAGLI SCHEMI</p>
         <h1>Questa non è<br>la classica storia<br><em>di Natale.</em></h1>
@@ -29,10 +51,22 @@
       </div>
       <div class="hero-art">
         <div class="sun-disc"></div>
-        <div class="art-caption">IL PERSONAGGIO<br>PIÙ RARO DEL NATALE</div>
-        <img class="hero-character" src="assets/cicciobombo.jpg" alt="Il Cicciobombo, protagonista della storia">
-        <span class="floating-stamp">PI!</span>
+        <button class="globe" id="globe" type="button" aria-label="Scuoti la palla di neve">
+          <span class="glass">
+            <img src="assets/globo.jpg" alt="Il Cicciobombo, protagonista della storia" width="1100" height="1100">
+            <svg class="hat" viewBox="0 0 1400 1400" aria-hidden="true"><g transform="translate(738 345) rotate(11)"><g class="hat-in">
+              <path d="M-185 0C-165-140-60-262 60-272 185-278 262-170 282-30 240-110 205-128 168-122 184-80 190-40 188 0Z" fill="url(#gHat)"/>
+              <path d="M168-122C130-150 95-160 60-158 110-140 150-80 158-6L188 0C190-40 184-80 168-122Z" fill="#a80c4a" opacity=".45"/>
+              <circle cx="284" cy="-14" r="46" fill="url(#gFur)"/>
+              <path d="M-205-32C-190-62-150-46-130-52-95-66-70-48-40-54-5-66 25-50 55-54 90-64 115-46 145-50 190-58 226-34 222 2 224 40 190 50 160 44 130 56 100 42 70 46 35 58 10 42-20 46-55 58-85 42-115 46-150 56-190 48-208 26-222 6-216-14-205-32Z" fill="url(#gFur)"/>
+            </g></g></svg>
+            <canvas id="globeSnow" aria-hidden="true"></canvas>
+          </span>
+          <span class="globe-base"><span class="art-caption">IL PERSONAGGIO<br>PIÙ RARO DEL NATALE</span></span>
+          <span class="floating-stamp">PI!</span>
+        </button>
       </div>
+      <svg class="hills" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110C240 20 430 40 700 110S1180 150 1440 50V260H0Z" fill="#8fb9b7"/><path d="M0 170C260 90 520 120 780 165S1240 190 1440 120V260H0Z" fill="#F7F2E9"/></svg>
       <div class="hero-bottom"><span>SCORRI, PULCINO</span><span class="scroll-line"></span><span>01 / 04</span></div>
     </section>
 
@@ -45,10 +79,15 @@
           <p class="listen-desc">Mettiti comoda, prepara una jacuzzi immaginaria e goditi il racconto. La voce è quella di… Pablo Trincia.</p>
           <div class="voice-credit"><span class="credit-star">✳</span><span><small>UNA VOCE PRESTATA DA</small><strong>PABLO TRINCIA</strong></span></div>
         </div>
-        <div class="audio-card">
+        <div class="audio-card"><svg class="bow" viewBox="0 0 200 110" aria-hidden="true"><path d="M92 62 52 108 74 100 84 110 104 66ZM108 62l40 46-22-8-10 10-20-44Z" fill="#c40f57"/><path d="M100 55C70 0 10-4 8 34 6 74 66 78 100 55ZM100 55C130 0 190-4 192 34 194 74 134 78 100 55Z" fill="#F2186F"/><path d="M100 55C76 28 40 18 36 36 34 54 70 60 100 55ZM100 55C124 28 160 18 164 36 166 54 130 60 100 55Z" fill="#c40f57"/><rect x="84" y="38" width="32" height="34" rx="12" fill="#F2186F"/></svg>
           <div class="audio-card-top"><span>IL PODCAST</span><span class="live-dot"></span></div>
           <div class="audio-title">Anche Pablo vuole<br>farti gli auguri.</div>
           <p class="audio-subtitle">Il Cicciobombo e il mistero del «PI»</p>
+          <div class="player" id="player" hidden>
+            <button id="playBtn" type="button" aria-label="Ascolta"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4l14 8-14 8z"/><path class="i-pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+            <input id="seek" type="range" min="0" max="365" value="0" step="1" aria-label="Posizione nel racconto">
+            <span id="clock">0:00</span>
+          </div>
           <audio id="podcast" controls preload="metadata">
             <source src="assets/podcast.mp3" type="audio/mpeg">
             Il tuo browser non supporta l’audio HTML5.
@@ -59,6 +98,8 @@
     </section>
 
     <section class="story-section" id="storia">
+      <div class="sticky-sky" aria-hidden="true"><canvas class="snow"></canvas></div>
+      <svg class="drip" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V40C1400 90 1350 90 1310 50 1270 20 1240 60 1200 85 1150 110 1110 60 1060 45 1000 30 980 95 920 95 860 95 850 40 790 40 720 40 720 105 650 100 590 95 590 40 520 45 460 50 450 90 390 88 330 86 320 35 260 40 200 45 190 100 120 95 60 90 40 60 0 45Z" fill="#F7F2E9"/></svg>
       <div class="story-heading">
         <div class="section-tag">02 — IL RACCONTO</div>
         <h2>Il Cicciobombo<br><em>e il mistero del «PI»</em></h2>
@@ -70,11 +111,30 @@
         
 <p class="story-paragraph">Questa è la storia di un suono che da un’ugola microscopica ha viaggiato attraverso regioni, confini, scale di pietra ed epoche diverse. Un minuscolo monosillabo che forse per un effetto domino di scala biblica (chi può dirlo) ha messo a posto un mondo, pulito i pensieri immondi di una mente sudicia e ripristinato le giuste reference, di cultura pop e di amore, in un individuo ormai smarrito.</p>
 <p class="story-paragraph">Ma questa è anche la storia di un paio di piedi giganti e, diciamolo, un po’ puzzosi. Erano due gigapiedi (li chiameremo così per brevità) attaccati a delle piccole gambette senza peli di un corpo pelosissimo e alato. Il Cicciobombo, si chiamava. Ed era un pulcino con le fattezze di un fagiolo e la cazzimma di un bombo, appunto.</p>
+<div class="scene s-teal" id="sPiedi"><button type="button" class="stage" aria-label="Fai camminare i gigapiedi"><svg viewBox="0 0 640 340" aria-hidden="true">
+<g fill="#F7F2E9"><circle cx="60" cy="50" r="3"/><circle cx="150" cy="96" r="2.500"/><circle cx="520" cy="44" r="3"/><circle cx="590" cy="120" r="2.500"/><circle cx="240" cy="36" r="2.500"/><circle cx="440" cy="90" r="2"/></g>
+<g class="hop"><use href="#abete" x="28" y="150" width="86" height="130"/></g><g class="hop"><use href="#abete" x="530" y="128" width="100" height="150"/></g>
+<path d="M0 272C160 246 460 250 640 268V340H0Z" fill="#F7F2E9"/>
+<g class="body"><path d="M292 158V232M348 158V232" stroke="#dd9c08" stroke-width="9" stroke-linecap="round"/><use href="#pulcino" x="250" y="22" width="140" height="152"/></g>
+<g class="foot" id="footL"><path d="M300 226C318 236 314 262 304 272 316 300 296 318 278 300 262 322 236 316 238 294 214 308 176 306 180 284 184 262 222 262 246 252 266 244 280 218 300 226Z" fill="#F5B518"/><path d="M190 288l-12 4M250 306l-8 10M292 304l6 12" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g>
+<g class="foot" id="footR"><path d="M340 226C322 236 326 262 336 272 324 300 344 318 362 300 378 322 404 316 402 294 426 308 464 306 460 284 456 262 418 262 394 252 374 244 360 218 340 226Z" fill="#F5B518"/><path d="M450 288l12 4M390 306l8 10M348 304l-6 12" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g>
+<g class="stink" fill="none" stroke="#F2186F" stroke-width="5" stroke-linecap="round"><path d="M160 262c-12-12 12-20 0-34s8-18 2-28"/><path d="M482 262c12-12-12-20 0-34s-8-18-2-28"/><path d="M136 270c-10-10 10-16 0-28"/><path d="M506 270c10-10-10-16 0-28"/></g>
+</svg></button><p class="hint">Tocca i gigapiedi</p></div>
+
 <p class="story-paragraph">Questa creatura misteriosa e rarissima, capace di passare in un millisecondo dalle fattezze di una vera e propria puzzetta a quelle di un viscidissimo skifidol senza perdere un grammo di grazia, o quasi, aveva vissuto dieci vite in una. E in ognuna di queste vite, alcune caratteristiche rimanevano ricorrenti.</p>
 
           <div class="chapter-kicker"><span>02</span><b>Il Grande Nido di Ferro</b></div>
         
 <p class="story-paragraph">Le risate per le parole dette male, come faciolo, che se pronunciate con la convinzione di chi ha appena svelato il mistero dell’universo, causavano grande ilarità nel Cicciobombo. Il fruscìo di un corriere che, svelto e misterioso, lasciando il pacchetto sull’uscio del Grande Nido di Ferro, provocava veri e propri terremoti nel minipetto del nostro pulcino. E poi il freddo. Che quando la temperatura scendeva sotto i 26° il solo modo per affondare le preoccupazioni del Cicciobombo alato era con qualche milione di bolle calde che si creano e poi scoppiano dentro a una grande jacuzzi. Meglio se tecnologica. Perfetta se in grado di sparare acqua in faccia a qualche malcapitato che finirà quasi sfregiato da quel getto potentissimo.</p>
+<div class="scene s-pink" id="sJacuzzi"><div class="stage"><svg viewBox="0 0 640 380" aria-hidden="true">
+<path d="M0 316C180 292 420 296 640 312V380H0Z" fill="#F7F2E9"/>
+<g id="snowman"><circle cx="92" cy="284" r="46" fill="#fffdf8"/><circle cx="92" cy="216" r="32" fill="#fffdf8"/><path d="M66 238c18 10 36 10 54 0l3 11c-20 11-40 11-60 0z" fill="#156F74"/><circle cx="96" cy="208" r="4" fill="#252522"/><circle cx="112" cy="208" r="4" fill="#252522"/><path d="M106 215l30 6-30 5z" fill="#F5B518"/><path class="mouth" d="M98 230q8 6 15 0" stroke="#252522" stroke-width="3" fill="none" stroke-linecap="round"/><g id="tophat"><rect x="58" y="182" width="68" height="9" rx="4" fill="#252522"/><rect x="70" y="142" width="44" height="42" rx="4" fill="#252522"/><rect x="70" y="170" width="44" height="9" fill="#F5B518"/></g></g>
+<path id="jet" d="M262 226C230 120 170 120 118 214" fill="none" stroke="#F7F2E9" stroke-width="15" stroke-linecap="round" pathLength="1"/>
+<g id="bather"><use href="#pulcino" style="--hat:#156F74" x="340" y="104" width="142" height="154"/></g>
+<path d="M232 226C300 212 520 212 590 226V250H232Z" fill="#8fb9b7"/>
+<path d="M226 238H596C596 312 572 342 536 342H286C250 342 226 312 226 238Z" fill="#156F74"/><rect x="212" y="226" width="398" height="24" rx="12" fill="#F7F2E9"/><g fill="#F5B518"><circle cx="300" cy="296" r="9"/><circle cx="356" cy="296" r="9"/><circle cx="412" cy="296" r="9"/><circle cx="468" cy="296" r="9"/><circle cx="524" cy="296" r="9"/></g>
+</svg><div class="bubbles" id="bubbles"></div><button type="button" class="tub" id="tub" aria-label="Spara il getto della jacuzzi"></button></div><p class="hint">Scoppia le bolle, poi tocca la vasca</p></div>
+
 <p class="story-paragraph">Nella sua penultima vita, il nostro Cicciobomboletto alato aveva viaggiato, aveva costruito un nuovo posto, fatto di strutto e molliche di tigella, lontano dal Grande Nido di Ferro. E quando la mega piaga l’aveva costretta a fare ritorno, aveva iniziato a sognare fortissimo. Un sogno fatto di mura giuste: un posto suo, un pezzo di mondo che le somigliasse davvero, con chiavi, stanze da riempire, angoli dove tornare la sera e sentirsi finalmente al riparo.</p>
 <p class="story-paragraph">Quando però i suoi Gigapiedi tornarono a piallare pesantemente il terreno erboso del Grande Nido di Ferro, un problema, più grande della mega piaga, delle temperature rigide o delle parole dette bene, iniziò a perseguitare il Cicciobombettino schifosino.</p>
 
@@ -83,6 +143,14 @@
 <p class="story-paragraph">Era una sera d’inverno quando il pulcide, sullo schermo enorme (rispetto a lei) del suo telefono vide un annuncio che la costrinse ad alzarsi in piedi, affrontare il freddo, scordarsi di sognare le bolle di una jacuzzi o le mura colorate di tinte improbabili di una nuova casa. L’annuncio recitava: “è nata la nuova società dei Piccioni Trasportatori.” e ancora: “Compravendita oggetti usati o come nuovi. No pulcini perditempo”.</p>
 <p class="story-paragraph">Era l’inizio della fine.</p>
 <p class="story-paragraph">Tra un “pi” e un altro “pi”, il nostro Cicciobombo iniziò a riempire il Grande Nido di ferro di borsette (o bossette, come direbbe lei), cappottini, sciarpe (sciappette) e scarpe. Tante scarpe che si poteva ormai pensare che ci vivesse un millegigapiedi in quelle quattro mura. O Carrie Pulcinshaw.</p>
+<div class="scene s-yellow" id="sPiccioni"><button type="button" class="stage" aria-label="Fai consegnare un pacchetto al piccione"><svg viewBox="0 0 640 440" aria-hidden="true">
+<g fill="#fff" opacity=".55"><path d="M60 96c0-22 34-26 42-8 20-10 40 4 34 20H62zM470 60c0-22 34-26 42-8 20-10 40 4 34 20h-74z"/></g>
+<g id="pile"></g>
+<g fill="none" stroke="#252522" stroke-width="7" stroke-linecap="round"><path d="M88 330C96 400 150 420 320 420S544 400 552 330"/><path d="M80 350C180 392 460 392 560 350M94 376C200 410 440 410 546 376M130 344 150 408M200 368 212 416M280 378V420M360 378V420M440 368 428 416M510 344 490 408" stroke-width="5"/></g>
+<g id="pigeon"><g class="flap"><path d="M20 38C40 18 78 22 96 38L132 30 112 54C96 74 48 76 30 58Z" fill="#8fb9b7"/><circle cx="24" cy="36" r="17" fill="#156F74"/><path d="M8 34-8 40 9 44Z" fill="#F2186F"/><circle cx="19" cy="32" r="4" fill="#fff"/><circle cx="18" cy="32" r="2" fill="#252522"/><path d="M8 24C14 8 30 6 40 20Z" fill="#F2186F"/><rect x="6" y="20" width="36" height="7" rx="3.500" fill="#F7F2E9"/><circle cx="42" cy="12" r="5" fill="#F7F2E9"/><path class="wing" d="M50 42C54 8 80-12 108-8 100 12 96 34 82 48Z" fill="#156F74"/></g>
+<g id="cargo"><path d="M60 66V84" stroke="#252522" stroke-width="3"/><rect x="40" y="82" width="40" height="34" rx="3" fill="#F2186F"/><path d="M60 82V116M40 99H80" stroke="#F7F2E9" stroke-width="5"/></g></g>
+</svg></button><p class="hint" id="pigHint">Tocca il piccione</p></div>
+
 <p class="story-paragraph">Lo spazio era sempre meno, la capacità di movimento del pulcino era ormai prossima allo zero, il povero Stefano (SSEFANO, ndr.), la nuova carrozza nera fiammante pensata per trasportare il gigapiedo in giro per il mondo, era lì fuori, al freddo e al gelo, in attesa di un qualche movimento. Che però non arrivava.</p>
 <p class="story-paragraph">Era una piaga, più mega della mega piaga, più giga dei suoi piedoni, più infame di Robertino (quello infame del Sanctuary). Sembrava una via senza uscita.</p>
 <p class="story-paragraph">Ma in fondo, questa è una storia di Natale, e le storie di Natale sono felici (quasi sempre).</p>
@@ -92,17 +160,40 @@
 <p class="story-paragraph">Ed è questo il momento in cui il Destino, stanco di non sentire più i terremotini causati da quegli enormi piedi un po’ puzzosi in movimento, decise di intervenire. Lui, neutro, inafferrabile, incomprensibile era intervenuto, per la prima volta da millenni per un semplice quanto meraviglioso motivo: era annoiato. E per spiegarne il motivo basta fissarsi nella mente questa semplice immagine: le bolle della jacuzzi stanno al gigapiedo, come il gigapiedo sta al Destino.</p>
 <p class="story-paragraph">Così, con un complicato gioco di consegne errate, di taglie sbagliate e di sogni infranti, Destino riuscì a far scordare per un nanosecondo la Società dei Piccioni Trasportatori al nostro Cicciobombo e a reintrodurre nella sua vita un individuo un po’ perso e smarrito, con il volto sfregiato, le ali spennate, i piedi solo un po’ più grandi del normale e il becco consumato dalle parole inascoltate. Un individuo che con tanta tigna e chilate di sano amore, riuscì a ridimensionare le comparse dei Piccioni Trasportatori con programmi di viaggi esotici e cene sexy che convincevano il nostro Cicciobombetto a dirottare i propri enormi piedi altrove.</p>
 <p class="story-paragraph">Che in fondo, a Natale non servono grandi regni o imprese epiche: basta avere qualcuno con cui ridere di un faciolo, scaldare i gigapiedi con le bolle di una jacuzzi e continuare a disegnare, un pezzo alla volta, la casa che verrà. O basta dire “pi”, un minuscolo spasmo di una microscopica ugola, per sistemare un mondo, pulire una mente sporca, ripristinare le giuste reference in un individuo un po’ spennato, un po’ smarrito.</p>
+<div class="scene s-teal" id="sCasa"><button type="button" class="stage" aria-label="Disegna un pezzo della casa"><svg viewBox="0 0 640 420" aria-hidden="true">
+<g fill="#F7F2E9" opacity=".8"><circle cx="70" cy="70" r="3"/><circle cx="170" cy="40" r="2.500"/><circle cx="420" cy="34" r="2.500"/><circle cx="600" cy="150" r="3"/><circle cx="40" cy="190" r="2.500"/></g>
+<g class="pz on"><path d="M0 346C180 326 440 326 640 346V420H0Z" fill="#F7F2E9"/></g>
+<g class="pz"><path d="M180 190H440V352H180Z" fill="#F2186F" stroke="#F7F2E9"/></g>
+<g class="pz"><path d="M372 78H410V160H372Z" fill="#F7F2E9" stroke="#F7F2E9"/><path d="M366 68H416V84H366Z" fill="#F5B518" stroke="#F5B518"/></g>
+<g class="pz"><path d="M150 196 310 78 470 196Z" fill="#252522" stroke="#F7F2E9"/><path d="M150 196 310 78 470 196C452 212 440 186 420 186 404 186 398 166 378 158 356 152 350 124 310 116 276 124 268 152 246 158 226 164 220 188 200 186 180 186 168 212 150 196Z" fill="#F7F2E9" stroke="#F7F2E9"/></g>
+<g class="pz"><path d="M284 352V268C284 234 336 234 336 268V352Z" fill="#156F74" stroke="#F7F2E9"/><circle cx="324" cy="304" r="4" fill="#F5B518" stroke="#F5B518"/></g>
+<g class="pz lit"><path d="M206 234H258V286H206ZM362 234H414V286H362Z" fill="#F5B518" stroke="#F7F2E9"/><path d="M232 234V286M206 260H258M388 234V286M362 260H414" fill="none" stroke="#F7F2E9"/></g>
+<g class="pz"><use href="#abete" x="36" y="186" width="118" height="177"/><circle cx="84" cy="270" r="6" fill="#F5B518" stroke="none"/><circle cx="106" cy="300" r="6" fill="#F2186F" stroke="none"/><circle cx="76" cy="318" r="6" fill="#F7F2E9" stroke="none"/><circle cx="98" cy="240" r="6" fill="#F2186F" stroke="none"/></g>
+<g class="pz"><path d="M484 318H620C620 360 606 374 590 374H514C498 374 484 360 484 318Z" fill="#156F74" stroke="#156F74"/><path d="M476 312H628" fill="none" stroke="#F5B518" stroke-width="12"/><g fill="none" stroke="#F7F2E9"><circle cx="516" cy="290" r="10"/><circle cx="552" cy="276" r="14"/><circle cx="586" cy="292" r="9"/><circle cx="534" cy="250" r="7"/></g></g>
+<g class="pz lit" stroke="none"><path d="M176 200Q210 226 244 206T312 208 380 206 444 200" fill="none" stroke="#252522" stroke-width="3"/><g fill="#F5B518"><circle cx="196" cy="214" r="7"/><circle cx="278" cy="207" r="7"/><circle cx="346" cy="213" r="7"/><circle cx="424" cy="206" r="7"/></g><g fill="#F7F2E9"><circle cx="238" cy="210" r="7"/><circle cx="312" cy="209" r="7"/><circle cx="386" cy="207" r="7"/></g></g>
+<g class="pz" stroke="none"><use href="#pulcino" x="236" y="318" width="76" height="82"/><g transform="translate(322 330)"><ellipse cx="34" cy="48" rx="22" ry="20" fill="#156F74"/><circle cx="33" cy="22" r="18" fill="#156F74"/><path d="M26 6 22-6 31 3 35-8 38 4 47-3 43 8Z" fill="#156F74"/><circle cx="26" cy="20" r="4.500" fill="#fff"/><circle cx="41" cy="20" r="4.500" fill="#fff"/><circle cx="25" cy="21" r="2.200" fill="#252522"/><circle cx="40" cy="21" r="2.200" fill="#252522"/><path d="M28 27h11l-6 8z" fill="#F5B518"/><path d="M16 40c12 8 24 8 36 0l2 9c-13 8-27 8-40 0z" fill="#F2186F"/><path d="M26 67v7M42 67v7" stroke="#F5B518" stroke-width="5" stroke-linecap="round"/></g></g>
+<g class="pz heart" stroke="none"><path d="M391 60C376 30 334 40 346 4 354-16 382-14 391 4 400-14 428-16 436 4 448 40 406 30 391 60Z" fill="#F2186F" transform="translate(98 14) scale(.75)"/></g>
+</svg></button><p class="hint" id="casaHint">Tocca e disegna un pezzo alla volta</p></div>
+
 <p class="story-paragraph final-line">Buon Natale, pulcino. Che sia pieno di bolle calde (cadde), risate facili e un pezzetto in più del tuo posto nel mondo.</p>
       </article>
       <div class="story-end-mark">✳</div>
     </section>
 
     <section class="finale">
-      <div class="finale-bubbles"><span></span><span></span><span></span><span></span><span></span></div>
+      <canvas class="snow" aria-hidden="true"></canvas>
       <p class="eyebrow">FINE. O FORSE SOLO L’INIZIO.</p>
       <h2>Buon Natale,<br><em>pulcino.</em></h2>
       <p class="finale-copy">Che sia pieno di bolle calde, risate facili e un pezzetto in più del tuo posto nel mondo.</p>
       <div class="pi-button-wrap"><button id="piButton" class="pi-button" type="button">DI’ «PI»</button><span id="piBurst" aria-live="polite"></span></div>
+      <div class="tree-wrap"><svg id="tree" viewBox="0 0 420 430" aria-hidden="true">
+        <rect x="188" y="372" width="44" height="50" fill="#252522"/>
+        <path d="M210 40 290 150H262L330 250H296L384 380H36L124 250H90L158 150H130Z" fill="#156F74"/>
+        <path d="M130 150C180 172 240 172 290 150L262 150C230 160 190 160 158 150ZM90 250C160 278 260 278 330 250H296C240 262 180 262 124 250Z" fill="#0f5458"/>
+        <path d="M210 40 236 76C226 70 220 84 210 76 200 84 194 70 184 76Z" fill="#F7F2E9"/>
+        <g id="bulbs"></g>
+        <path id="star" d="M210 2 220 27 247 29 226 46 233 72 210 57 187 72 194 46 173 29 200 27Z"/>
+      </svg><svg class="tree-chick" viewBox="0 0 120 130" aria-hidden="true"><use href="#pulcino" style="--hat:#156F74"/></svg></div>
       <div class="finale-sign">CON TANTO AMORE <span>♥</span></div>
     </section>
   </main>
